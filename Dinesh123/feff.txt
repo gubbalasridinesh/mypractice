@@ -1,0 +1,60 @@
+// First interface
+interface Animal {
+    void eat();
+}
+
+// Second interface
+interface Pet {
+    void play();
+}
+
+// Base class (Parent class)
+class LivingBeing {
+    void breathe() {
+        System.out.println("All living beings breathe.");
+    }
+}
+
+// Derived class (Child class)
+class Mammal extends LivingBeing {
+    void walk() {
+        System.out.println("Mammals can walk.");
+    }
+}
+
+// Class that extends a class and implements multiple interfaces
+class Dog extends Mammal implements Animal, Pet {
+    @Override
+    public void eat() {
+        System.out.println("Dog eats bones.");
+    }
+
+    @Override
+    public void play() {
+        System.out.println("Dog plays fetch.");
+    }
+
+    void bark() {
+        System.out.println("Dog barks loudly.");
+    }
+}
+
+// Main class
+public class MultipleInheritanceExample {
+    public static void main(String[] args) {
+        Dog d = new Dog();
+
+        // Inherited from LivingBeing
+        d.breathe();
+
+        // Inherited from Mammal
+        d.walk();
+
+        // From interfaces
+        d.eat();
+        d.play();
+
+        // Own method
+        d.bark();
+    }
+}

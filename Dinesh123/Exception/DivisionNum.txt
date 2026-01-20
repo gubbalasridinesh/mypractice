@@ -1,0 +1,9 @@
+public class DivisionNum
+{
+private int a=11;
+private int b=12;
+public void divide()
+{
+System.out.println(a);
+System.out.println(b);
+}
